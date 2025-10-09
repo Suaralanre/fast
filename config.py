@@ -17,7 +17,7 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings():
-    return Settings()
+    return Settings() # type: ignore
 
 
 settings = get_settings()

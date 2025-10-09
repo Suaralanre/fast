@@ -12,8 +12,8 @@ class BookSchema(BaseModel):
     year: str
     isbn: Annotated[str, Field(max_length=10)]
     summary: str
-    created_at: datetime = None
-    updated_at: datetime = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
