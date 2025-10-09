@@ -10,6 +10,7 @@ from schemas import BookSchema, BookCreate, BookUpdate
 from sqlalchemy import select
 from uuid import UUID
 from tags import Tags
+from fastapi.security import OAuth2PasswordBearer
 
 app = FastAPI(debug=True)
 
@@ -116,6 +117,15 @@ async def delete_book(book_id: UUID, db: Database):
         raise HTTPException(status_code=404, detail="Book not found")
     db.delete(stored_book)
     db.commit()
+
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
+
+
+@app.get("/items")
+async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):
+    return {"token": token}
+
 
 # TODO:  Update the ERD diagram
 # TODO: Create a database schema for users

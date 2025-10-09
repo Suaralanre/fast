@@ -2,3 +2,5 @@
 .env.test
 migrations/versions
 .idea/*
+__pycache__/
+*/.pyc
