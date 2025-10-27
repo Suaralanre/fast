@@ -8,12 +8,6 @@ from alembic import context
 import models
 from dbconn import Base, dbURL
 
-
-# Database URL
-def get_url():
-    return dbURL
-
-
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
@@ -32,7 +26,7 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 # Set url to override alembic.ini url
-config.set_main_option("sqlalchemy.url", str(get_url()))
+config.set_main_option("sqlalchemy.url", str(dbURL))
 
 
 # other values from the config, defined by the needs of env.py,
